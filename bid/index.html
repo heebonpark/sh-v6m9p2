@@ -29,6 +29,10 @@
   .btn-b{background:var(--blue);border-color:var(--blue)}
   .btn-ok{background:var(--ok);border-color:var(--ok)}
   .btn-r{background:var(--rose);border-color:var(--rose)}
+  .voice-switch{display:flex;gap:6px;background:#0f172a;border:1px solid #334155;border-radius:11px;padding:4px}
+  .vsw-btn{flex:1;padding:7px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:#94a3b8;font-size:12px;font-weight:800;cursor:pointer;transition:.15s}
+  .vsw-btn.on{background:#1e293b;color:#fff;border-color:#60a5fa;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .vsw-btn.on-f{background:#3b0764;color:#f5d0fe;border-color:#d946ef;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .title-list{display:flex;flex-direction:column;gap:6px}
   .title-row{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
   .title-row-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
@@ -65,19 +69,26 @@
         <span class="day-chip" style="background:#312e81;color:#c7d2fe">4일차 추천 · 구독료 절감 훅</span>
         <h1>💸 입찰 사이트 월 구독료 → 0원으로 바꾸는 법</h1>
         <div class="summary">연 240만 원 나가는 유료 입찰 사이트 구독료를 두어 달 비용으로 끝내고 평생 우리 회사 전용 앱으로 소장하는 실무 비교</div>
-        <div class="meta">55초 · 9:16 FHD · 성우 디렉팅 보이스(억양·완급·호흡) · 타깃: 유료 입찰사이트 구독 중인 대표님 · 입찰/총무 담당자</div>
+        <div class="meta">55초 · 9:16 FHD · 🎙️남자·👩여자 성우 버전 지원 · 타깃: 유료 입찰사이트 구독 중인 대표님 · 입찰/총무 담당자</div>
+      </div>
+
+      
+      <div class="voice-switch" role="tablist" aria-label="성우 버전 선택">
+        <button type="button" class="vsw-btn on" data-vsw-grp="vg1" data-vsw-gender="m" data-vsw-vid="vid" data-vsw-src="../short1_bid_automation.mp4?v=va6">🎙️ 남자 성우 (현수)</button>
+        <button type="button" class="vsw-btn" data-vsw-grp="vg1" data-vsw-gender="f" data-vsw-vid="vid" data-vsw-src="../short1_bid_automation_female.mp4?v=va6">👩 여자 성우 (선희)</button>
       </div>
 
       <div class="vwrap" style="border-color:#6366f1">
-        <video id="vid" controls playsinline preload="metadata" poster="../thumb1.png?v=va5">
-          <source src="../short1_bid_automation.mp4?v=va5" type="video/mp4" />
+        <video id="vid" controls playsinline preload="metadata" poster="../thumb1.png?v=va6">
+          <source src="../short1_bid_automation.mp4?v=va6" type="video/mp4" />
         </video>
       </div>
 
       <div class="btns">
-        <a class="btn btn-p" href="../short1_bid_automation.mp4" download="01_입찰자동화_투찰시뮬레이터_쇼츠.mp4">⬇️ MP4 저장</a>
+        <a class="btn btn-p" href="../short1_bid_automation.mp4?v=va6" download="01_입찰자동화_남자성우_쇼츠.mp4">⬇️ 남자성우 MP4</a>
+             <a class="btn" style="background:#9333ea;border-color:#9333ea" href="../short1_bid_automation_female.mp4?v=va6" download="01_입찰자동화_여자성우_쇼츠.mp4">⬇️ 여자성우 MP4</a>
         <a class="btn" href="../thumb1.png" download="썸네일_01_입찰구독료0원.png">🖼️ 썸네일 저장</a>
-        <button class="btn" data-url="https://heebonpark.github.io/sh-v6m9p2/bid/">🔗 이 페이지 링크 복사</button>
+        <button class="btn" data-url="https://heebonpark.github.io/sh-v6m9p2/bid/">🔗 링크 복사</button>
       </div>
 
       <div>
@@ -183,6 +194,25 @@ document.querySelectorAll('[data-tab-grp]').forEach(b => {
     const key = b.dataset.tabKey;
     document.querySelectorAll('[data-tab-grp="' + grp + '"]').forEach(x => x.classList.toggle('on', x === b));
     document.querySelectorAll('[data-pane-grp="' + grp + '"]').forEach(p => p.classList.toggle('on', p.dataset.paneKey === key));
+  });
+});
+document.querySelectorAll('[data-vsw-grp]').forEach(b => {
+  b.addEventListener('click', () => {
+    const grp = b.dataset.vswGrp;
+    const gender = b.dataset.vswGender;
+    const vid = document.getElementById(b.dataset.vswVid);
+    document.querySelectorAll('[data-vsw-grp="' + grp + '"]').forEach(x => {
+      x.classList.remove('on', 'on-f');
+      if (x === b) x.classList.add(gender === 'f' ? 'on-f' : 'on');
+    });
+    if (vid) {
+      const srcEl = vid.querySelector('source');
+      if (srcEl) srcEl.src = b.dataset.vswSrc;
+      else vid.src = b.dataset.vswSrc;
+      vid.pause();
+      vid.load();
+    }
+    toast(gender === 'f' ? '👩 여자 성우(선희) 버전으로 전환했습니다!' : '🎙️ 남자 성우(현수) 버전으로 전환했습니다!');
   });
 });
 </script>

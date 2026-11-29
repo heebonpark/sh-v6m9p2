@@ -29,6 +29,10 @@
   .btn-b{background:var(--blue);border-color:var(--blue)}
   .btn-ok{background:var(--ok);border-color:var(--ok)}
   .btn-r{background:var(--rose);border-color:var(--rose)}
+  .voice-switch{display:flex;gap:6px;background:#0f172a;border:1px solid #334155;border-radius:11px;padding:4px}
+  .vsw-btn{flex:1;padding:7px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:#94a3b8;font-size:12px;font-weight:800;cursor:pointer;transition:.15s}
+  .vsw-btn.on{background:#1e293b;color:#fff;border-color:#60a5fa;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .vsw-btn.on-f{background:#3b0764;color:#f5d0fe;border-color:#d946ef;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .title-list{display:flex;flex-direction:column;gap:6px}
   .title-row{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
   .title-row-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
@@ -68,6 +72,8 @@
         <div class="meta">53초 · 9:16 FHD · 타깃: 공공입찰 실무자 · 건설/전기/통신/소방/시설/보안 대표님</div>
       </div>
 
+      
+
       <div class="vwrap" style="border-color:#f43f5e">
         <video id="vid" controls playsinline preload="metadata" poster="../thumb3_sim.png?v=kbid4">
           <source src="../short3_live_simulation.mp4?v=kbid4" type="video/mp4" />
@@ -75,9 +81,9 @@
       </div>
 
       <div class="btns">
-        <a class="btn btn-r" href="../short3_live_simulation.mp4" download="03_넥서스원PRO_실시간_시뮬레이션_데모_쇼츠.mp4">⬇️ MP4 저장</a>
+        <a class="btn btn-r" href="../short3_live_simulation.mp4?v=kbid4" download="03_넥서스원PRO_실시간_시뮬레이션_데모_쇼츠.mp4">⬇️ MP4 저장</a>
         <a class="btn" href="../thumb3_sim.png" download="썸네일_03_실시간_조작데모.png">🖼️ 썸네일 저장</a>
-        <button class="btn" data-url="https://heebonpark.github.io/sh-v6m9p2/sim/">🔗 이 페이지 링크 복사</button>
+        <button class="btn" data-url="https://heebonpark.github.io/sh-v6m9p2/sim/">🔗 링크 복사</button>
       </div>
 
       <div>
@@ -182,6 +188,25 @@ document.querySelectorAll('[data-tab-grp]').forEach(b => {
     const key = b.dataset.tabKey;
     document.querySelectorAll('[data-tab-grp="' + grp + '"]').forEach(x => x.classList.toggle('on', x === b));
     document.querySelectorAll('[data-pane-grp="' + grp + '"]').forEach(p => p.classList.toggle('on', p.dataset.paneKey === key));
+  });
+});
+document.querySelectorAll('[data-vsw-grp]').forEach(b => {
+  b.addEventListener('click', () => {
+    const grp = b.dataset.vswGrp;
+    const gender = b.dataset.vswGender;
+    const vid = document.getElementById(b.dataset.vswVid);
+    document.querySelectorAll('[data-vsw-grp="' + grp + '"]').forEach(x => {
+      x.classList.remove('on', 'on-f');
+      if (x === b) x.classList.add(gender === 'f' ? 'on-f' : 'on');
+    });
+    if (vid) {
+      const srcEl = vid.querySelector('source');
+      if (srcEl) srcEl.src = b.dataset.vswSrc;
+      else vid.src = b.dataset.vswSrc;
+      vid.pause();
+      vid.load();
+    }
+    toast(gender === 'f' ? '👩 여자 성우(선희) 버전으로 전환했습니다!' : '🎙️ 남자 성우(현수) 버전으로 전환했습니다!');
   });
 });
 </script>
