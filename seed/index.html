@@ -33,6 +33,19 @@
   .vsw-btn{flex:1;padding:7px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:#94a3b8;font-size:12px;font-weight:800;cursor:pointer;transition:.15s}
   .vsw-btn.on{background:#1e293b;color:#fff;border-color:#60a5fa;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .vsw-btn.on-f{background:#3b0764;color:#f5d0fe;border-color:#d946ef;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .vsw-hint{font-size:11px;color:#94a3b8;text-align:center;margin-top:-6px}
+  .kit-row{display:flex;gap:7px;flex-wrap:wrap}
+  .kit-btn{flex:1;min-width:140px;padding:8px 10px;border-radius:10px;border:1px solid rgba(99,102,241,.55);background:linear-gradient(135deg,rgba(37,99,235,.22),rgba(99,102,241,.22));color:#e0e7ff;font-size:12px;font-weight:800;cursor:pointer}
+  .kit-btn.tt{border-color:rgba(217,70,239,.55);background:linear-gradient(135deg,rgba(147,51,234,.22),rgba(236,72,153,.2));color:#fae8ff}
+  .kit-btn:hover{filter:brightness(1.15)}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .done-btn{padding:3px 10px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#94a3b8;font-size:11px;font-weight:800;cursor:pointer;transition:.15s}
+  .done-btn.is-done{background:#064e3b;border-color:#10b981;color:#a7f3d0}
+  .card.is-done{opacity:.92}
+  .prog-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;font-size:11.5px;font-weight:800}
+  .prog-pill.all-done{background:#065f46;border-color:#10b981;color:#ecfdf5}
+  .kakao-banner{display:none;background:linear-gradient(135deg,#422006,#713f12);border:1px solid #f59e0b;border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:12.5px;color:#fef3c7;line-height:1.5;align-items:center;justify-content:space-between;gap:10px}
+  .kakao-banner.on{display:flex}
   .title-list{display:flex;flex-direction:column;gap:6px}
   .title-row{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
   .title-row-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
@@ -63,32 +76,45 @@
   </div>
 </header>
 <main class="wrap-sm">
+  <div class="kakao-banner" id="kakaoBanner">
+    <div>📱 <b>카카오톡 인앱 브라우저 안내</b>: MP4 저장이 제한될 경우 <b>[⋯] → [다른 브라우저로 열기]</b>로 열어주세요!</div>
+    <button type="button" class="mini-cp" data-close-kb>닫기</button>
+  </div>
   
     <section class="card" style="border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f644">
       <div>
-        <span class="day-chip" style="background:#1e3a8a;color:#bfdbfe">1일차 메인 추천 · NEW</span>
+        <div class="card-top">
+          <span class="day-chip" style="background:#1e3a8a;color:#bfdbfe;margin-bottom:0">1일차 메인 추천 · NEW</span>
+          <button type="button" class="done-btn" data-done-id="4">☐ 업로드 완료 체크</button>
+        </div>
         <h1>🌱 신규 개업 · 폐업 공실 선점 지도 (씨드맵)</h1>
         <div class="summary">간판 달리기 30일 전 신규 인허가(파랑 신)와 폐업 공실 3구간(빨강 폐)을 한 지도에서 찾고 최단 방문동선까지 1초 정렬</div>
-        <div class="meta">65초 · 9:16 FHD · 🎙️남자·👩여자 성우 버전 지원 · 타깃: B2B 현장영업 · 보안/CCTV · 통신/POS · 인테리어 · 부동산중개</div>
+        <div class="meta">61~66초 · 9:16 FHD · ✨구절별 싱크자막·세이프존·2배확대·차임 · 🎙️남자(66초)·👩여자(61초) · 타깃: B2B 현장영업 · 보안/CCTV · 통신/POS · 인테리어 · 부동산중개</div>
       </div>
 
       
       <div class="voice-switch" role="tablist" aria-label="성우 버전 선택">
-        <button type="button" class="vsw-btn on" data-vsw-grp="vg4" data-vsw-gender="m" data-vsw-vid="vid" data-vsw-src="../short4_seedmap_v48.mp4?v=va6">🎙️ 남자 성우 (현수)</button>
-        <button type="button" class="vsw-btn" data-vsw-grp="vg4" data-vsw-gender="f" data-vsw-vid="vid" data-vsw-src="../short4_seedmap_v48_female.mp4?v=va6">👩 여자 성우 (선희)</button>
+        <button type="button" class="vsw-btn on" data-vsw-grp="vg4" data-vsw-gender="m" data-vsw-vid="vid" data-vsw-src="../short4_seedmap_v48.mp4?v=v50">🎙️ 남자 성우 (현수)</button>
+        <button type="button" class="vsw-btn" data-vsw-grp="vg4" data-vsw-gender="f" data-vsw-vid="vid" data-vsw-src="../short4_seedmap_v48_female.mp4?v=v50">👩 여자 성우 (선희)</button>
       </div>
+      <div class="vsw-hint">💡 재생 중 눌러도 같은 장면에서 남·여 성우 목소리를 바로 A/B 비교합니다</div>
 
       <div class="vwrap" style="border-color:#3b82f6">
-        <video id="vid" controls playsinline preload="metadata" poster="../thumb4_seedmap.png?v=va6">
-          <source src="../short4_seedmap_v48.mp4?v=va6" type="video/mp4" />
+        <video id="vid" controls playsinline preload="metadata" poster="../thumb4_seedmap.png?v=v50">
+          <source src="../short4_seedmap_v48.mp4?v=v50" type="video/mp4" />
         </video>
       </div>
 
       <div class="btns">
-        <a class="btn btn-b" href="../short4_seedmap_v48.mp4?v=va6" download="04_씨드맵PRO_남자성우_쇼츠.mp4">⬇️ 남자성우 MP4</a>
-             <a class="btn" style="background:#9333ea;border-color:#9333ea" href="../short4_seedmap_v48_female.mp4?v=va6" download="04_씨드맵PRO_여자성우_쇼츠.mp4">⬇️ 여자성우 MP4</a>
-        <a class="btn" href="../thumb4_seedmap.png" download="썸네일_04_씨드맵_선점지도.png">🖼️ 썸네일 저장</a>
+        <a class="btn btn-b" href="../short4_seedmap_v48.mp4?v=v50" download="04_씨드맵PRO_v50_남자성우_쇼츠.mp4">⬇️ 남자성우 MP4</a>
+             <a class="btn" style="background:#9333ea;border-color:#9333ea" href="../short4_seedmap_v48_female.mp4?v=v50" download="04_씨드맵PRO_v50_여자성우_쇼츠.mp4">⬇️ 여자성우 MP4</a>
+        <a class="btn" href="../thumb4_seedmap.png?v=v50" download="썸네일_04_씨드맵_선점지도.png">🖼️ 썸네일 저장</a>
         <button class="btn" data-url="https://heebonpark.github.io/sh-v6m9p2/seed/">🔗 링크 복사</button>
+      </div>
+
+      <div class="kit-row">
+        <button type="button" class="kit-btn" data-fullkit="4" data-kit-mode="yt">📦 유튜브 풀세트 1클릭 복사</button>
+        <button type="button" class="kit-btn tt" data-fullkit="4" data-kit-mode="tt">🎵 틱톡·릴스 풀세트 복사</button>
       </div>
 
       <div>
@@ -210,14 +236,93 @@ document.querySelectorAll('[data-vsw-grp]').forEach(b => {
     });
     if (vid) {
       const srcEl = vid.querySelector('source');
-      if (srcEl) srcEl.src = b.dataset.vswSrc;
-      else vid.src = b.dataset.vswSrc;
-      vid.pause();
-      vid.load();
+      const curSrc = (srcEl ? srcEl.getAttribute('src') : vid.getAttribute('src')) || '';
+      const nextSrc = b.dataset.vswSrc;
+      if (curSrc !== nextSrc) {
+        const wasPlaying = !vid.paused && !vid.ended;
+        const ratio = (vid.duration && isFinite(vid.duration) && vid.duration > 0) ? (vid.currentTime / vid.duration) : 0;
+        const seekTime = vid.currentTime || 0;
+        if (srcEl) srcEl.setAttribute('src', nextSrc);
+        else vid.setAttribute('src', nextSrc);
+        const onMeta = () => {
+          vid.removeEventListener('loadedmetadata', onMeta);
+          if (vid.duration && isFinite(vid.duration) && seekTime > 0.2) {
+            const targetT = ratio > 0 ? Math.min(vid.duration - 0.15, ratio * vid.duration) : Math.min(vid.duration - 0.15, seekTime);
+            try { vid.currentTime = Math.max(0, targetT); } catch {}
+          }
+          if (wasPlaying) { vid.play().catch(() => {}); }
+        };
+        vid.addEventListener('loadedmetadata', onMeta);
+        vid.load();
+      }
     }
-    toast(gender === 'f' ? '👩 여자 성우(선희) 버전으로 전환했습니다!' : '🎙️ 남자 성우(현수) 버전으로 전환했습니다!');
+    toast(gender === 'f' ? '👩 여자 성우(선희)로 동시점 A/B 전환!' : '🎙️ 남자 성우(현수)로 동시점 A/B 전환!');
   });
 });
+
+// 1-click Full Upload Kit Copy (YouTube All-in-One / TikTok All-in-One)
+document.querySelectorAll('[data-fullkit]').forEach(b => {
+  b.addEventListener('click', () => {
+    const id = b.dataset.fullkit;
+    const mode = b.dataset.kitMode;
+    const tA = document.getElementById('t' + id + '_0')?.textContent.trim() || '';
+    const tC = document.getElementById('t' + id + '_2')?.textContent.trim() || '';
+    const yt = document.getElementById('yt' + id)?.textContent.trim() || '';
+    const tt = document.getElementById('tt' + id)?.textContent.trim() || '';
+    const kw = document.getElementById('kw' + id)?.textContent.trim() || '';
+    const pin = document.getElementById('pin' + id)?.textContent.trim() || '';
+    const bundle = mode === 'tt'
+      ? ('[틱톡·릴스 훅 제목]\n' + tC + '\n\n[틱톡·릴스 캡션]\n' + tt)
+      : ('[유튜브 쇼츠 제목 A안]\n' + tA + '\n\n[유튜브 설명]\n' + yt + '\n\n[검색 키워드(태그)]\n' + kw + '\n\n[고정댓글]\n' + pin);
+    navigator.clipboard?.writeText(bundle);
+    toast(mode === 'tt' ? '🎵 틱톡·릴스 풀세트(제목+캡션) 복사 완료!' : '📦 유튜브 풀세트(제목+설명+태그+고정댓글) 복사 완료!');
+  });
+});
+
+// 4-Day Upload Checklist (localStorage persisted)
+const DONE_KEY = 'nx_shorts_done_v1';
+function loadDoneMap(){
+  try { return JSON.parse(localStorage.getItem(DONE_KEY) || '{}') || {}; } catch { return {}; }
+}
+function saveDoneMap(m){
+  try { localStorage.setItem(DONE_KEY, JSON.stringify(m)); } catch {}
+}
+function renderDoneUI(){
+  const m = loadDoneMap();
+  let cnt = 0;
+  ['4','2','3','1'].forEach(k => { if (m[k]) cnt++; });
+  const pill = document.getElementById('uploadProgPill');
+  if (pill) {
+    pill.textContent = cnt === 4 ? '🎉 4 / 4 업로드 완료!' : ('✅ 업로드 진행률 ' + cnt + ' / 4');
+    pill.classList.toggle('all-done', cnt === 4);
+  }
+  document.querySelectorAll('[data-done-id]').forEach(btn => {
+    const on = Boolean(m[btn.dataset.doneId]);
+    btn.classList.toggle('is-done', on);
+    btn.textContent = on ? '✅ 업로드 완료됨' : '☐ 업로드 완료 체크';
+    btn.closest('.card')?.classList.toggle('is-done', on);
+  });
+}
+document.querySelectorAll('[data-done-id]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const m = loadDoneMap();
+    const id = btn.dataset.doneId;
+    m[id] = !m[id];
+    saveDoneMap(m);
+    renderDoneUI();
+    toast(m[id] ? '✅ 업로드 완료로 체크했습니다!' : '↩️ 업로드 대기 상태로 되돌렸습니다.');
+  });
+});
+renderDoneUI();
+
+// KakaoTalk In-App Browser Helper Banner
+(function(){
+  const kb = document.getElementById('kakaoBanner');
+  if (!kb) return;
+  const isKakao = /KAKAOTALK/i.test(navigator.userAgent) || location.search.includes('kakao=1');
+  if (isKakao) kb.classList.add('on');
+  kb.querySelector('[data-close-kb]')?.addEventListener('click', () => kb.classList.remove('on'));
+})();
 </script>
 </body>
 </html>
