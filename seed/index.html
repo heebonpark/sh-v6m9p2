@@ -5,25 +5,44 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
 <meta name="referrer" content="no-referrer" />
-<title>넥서스원 PRO v48 · 씨드맵 PRO (신규인허가·폐업공실 3구간·TSP 동선) 쇼츠</title>
+<title>넥서스원 PRO · 🌱 신규 개업 · 폐업 공실 선점 지도 (씨드맵)</title>
 <style>
-  :root{--bg:#0b1120;--card:#111827;--ink:#f8fafc;--muted:#94a3b8;--line:#1f2937;--acc:#2563eb;--red:#dc2626}
+  :root{--bg:#0b1120;--card:#111827;--ink:#f8fafc;--muted:#94a3b8;--line:#1f2937;--acc:#6366f1;--ok:#10b981;--amber:#f59e0b;--blue:#2563eb;--rose:#e11d48}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-  header{position:sticky;top:0;z-index:20;background:rgba(17,24,39,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  header{position:sticky;top:0;z-index:20;background:rgba(17,24,39,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:13px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   .badge{padding:3px 9px;border-radius:999px;background:#1e3a8a;color:#bfdbfe;font-size:11px;font-weight:800}
-  .wrap{max-width:520px;margin:18px auto 54px;padding:0 14px}
-  .card{background:var(--card);border:1px solid #3b82f6;box-shadow:0 0 0 1px rgba(59,130,246,.35);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
-  h1{margin:0;font-size:18px;font-weight:800}
-  .meta{font-size:12px;color:var(--muted)}
-  .vwrap{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:2px solid #3b82f6;background:#000}
+  .wrap{max-width:1180px;margin:18px auto 64px;padding:0 14px}
+  .wrap-sm{max-width:560px;margin:18px auto 60px;padding:0 14px}
+  .guide-bar{background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(16,185,129,.12));border:1px solid rgba(59,130,246,.35);border-radius:14px;padding:13px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .day-chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;margin-bottom:6px}
+  .card h2,.card h1{margin:0;font-size:17.5px;font-weight:800;line-height:1.35}
+  .summary{font-size:12.5px;color:#cbd5e1;margin-top:4px;line-height:1.48}
+  .meta{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .vwrap{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:2px solid #334155;background:#000}
   video{width:100%;height:100%;object-fit:contain;display:block}
-  .btns{display:flex;flex-wrap:wrap;gap:8px}
-  .btn{flex:1;min-width:130px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#1e293b;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
+  .btns{display:flex;flex-wrap:wrap;gap:7px}
+  .btn{flex:1;min-width:128px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#1e293b;color:#fff;font-size:12px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none}
   .btn-p{background:var(--acc);border-color:var(--acc)}
-  .copy-box{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:#cbd5e1;white-space:pre-wrap;max-height:190px;overflow:auto}
-  .sec-lbl{font-size:11.5px;font-weight:800;color:#93c5fd;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
-  .mini-cp{padding:4px 10px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn-b{background:var(--blue);border-color:var(--blue)}
+  .btn-ok{background:var(--ok);border-color:var(--ok)}
+  .btn-r{background:var(--rose);border-color:var(--rose)}
+  .title-list{display:flex;flex-direction:column;gap:6px}
+  .title-row{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+  .title-row-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .title-row-txt{font-size:12.5px;font-weight:700;color:#f1f5f9;line-height:1.4}
+  .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+  .tab-btn{padding:5px 10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#94a3b8;font-size:11.5px;font-weight:800;cursor:pointer}
+  .tab-btn.on{background:#1e293b;color:#fff;border-color:#60a5fa}
+  .tab-pane{display:none}
+  .tab-pane.on{display:block}
+  .copy-box{background:#0f172a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:#cbd5e1;white-space:pre-wrap;max-height:180px;overflow:auto;line-height:1.52}
+  .sec-lbl{font-size:11.5px;font-weight:800;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .mini-cp{padding:3px 9px;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#fff;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none}
+  .mini-cp:hover{background:#334155}
+  .tip{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:12.5px;color:var(--muted);line-height:1.65}
   .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#10b981;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:99}
   .toast.on{opacity:1}
 </style>
@@ -31,59 +50,114 @@
 <body>
 <header>
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-    <strong style="font-size:15px">🌱 NEW v48 · 씨드맵 PRO 선점 지도 쇼츠</strong>
-    <span class="badge">🔵신규 · 🔴폐업 3구간 · 9:16 FHD</span>
+    <strong style="font-size:15px">🌱 신규 개업 · 폐업 공실 선점 지도 (씨드맵)</strong>
+    <span class="badge" style="background:#1e3a8a;color:#bfdbfe">1일차 메인 추천 · NEW</span>
   </div>
   <div style="display:flex;gap:6px">
-    <button class="mini-cp" id="btnCopyUrl">🔗 링크 복사</button>
-    <a class="mini-cp" href="https://heebonpark.github.io/nx1-p7k9v3/" target="_blank" rel="noopener">🚀 앱 열기</a>
+    <a class="mini-cp" style="padding:5px 10px" href="../">📂 전체 4편 허브</a>
+    <a class="mini-cp" style="padding:5px 10px" href="https://heebonpark.github.io/nx1-p7k9v3/" target="_blank" rel="noopener">🚀 앱 열기</a>
   </div>
 </header>
+<main class="wrap-sm">
+  
+    <section class="card" style="border-color:#3b82f6;box-shadow:0 0 0 1px #3b82f644">
+      <div>
+        <span class="day-chip" style="background:#1e3a8a;color:#bfdbfe">1일차 메인 추천 · NEW</span>
+        <h1>🌱 신규 개업 · 폐업 공실 선점 지도 (씨드맵)</h1>
+        <div class="summary">간판 달리기 30일 전 신규 인허가(파랑 신)와 폐업 공실 3구간(빨강 폐)을 한 지도에서 찾고 최단 방문동선까지 1초 정렬</div>
+        <div class="meta">52초 · 9:16 FHD · 타깃: B2B 현장영업 · 보안/CCTV · 통신/POS · 인테리어 · 부동산중개 · 렌탈</div>
+      </div>
 
-<main class="wrap">
-  <section class="card">
-    <div>
-      <h1>🔵신규인허가 · 🔴폐업공실 3구간 · TSP 최단동선 쇼츠</h1>
-      <div class="meta">v48 신규 제작 · 1080×1920 (9:16) · 밝은 여성 보이스(SunHi +4Hz) · Rhodes Lo-Fi BGM · 전국 17시도 14,066건 · 정밀좌표 99.6%</div>
-    </div>
-    <div class="vwrap">
-      <video id="vid" controls playsinline preload="metadata" poster="../thumb4_seedmap.png?v=48">
-        <source src="../short4_seedmap_v48.mp4?v=48" type="video/mp4" />
-      </video>
-    </div>
-    <div class="btns">
-      <a class="btn btn-p" href="../short4_seedmap_v48.mp4" download="04_씨드맵PRO_신규인허가_폐업공실_선점지도_쇼츠.mp4">⬇️ 씨드맵 MP4 저장</a>
-      <a class="btn" href="../thumb4_seedmap.png" download="썸네일_씨드맵PRO_v48.png">🖼️ 썸네일 저장</a>
-    </div>
-    <div>
-      <div class="sec-lbl"><span>📌 유튜브 쇼츠 제목</span><button class="mini-cp" data-cp="t">제목 복사</button></div>
-      <div class="copy-box" id="t">간판 달리기 30일 전에 신규 매장·폐업 공실 선점하는 법 🔵신 🔴폐 지도 공개 ✨ #B2B영업 #창업 #상권분석</div>
-    </div>
-    <div>
-      <div class="sec-lbl"><span>📝 유튜브 설명 / 틱톡 캡션 + 해시태그</span><button class="mini-cp" data-cp="c">캡션 복사</button></div>
-      <div class="copy-box" id="c">가게 문 열고 간판 달린 뒤에 찾아가면 이미 늦습니다 😅
-행정안전부 전국 17개 시도·40대 핵심 업종의 신규 인허가와 폐업 공실을 매일 아침 7시 자동 갱신하는 '넥서스원 PRO 씨드맵'을 공개합니다!
+      <div class="vwrap" style="border-color:#3b82f6">
+        <video id="vid" controls playsinline preload="metadata" poster="../thumb4_seedmap.png?v=48">
+          <source src="../short4_seedmap_v48.mp4?v=48" type="video/mp4" />
+        </video>
+      </div>
 
-🔵 파랑 [신] 마커: 방금 인허가 난 신규 개업·양수양도 매장 (8,289건 · 7일내 초동 3,473건)
-🔴 빨강 [폐] 마커: 빈 점포·공실 기회 60일 3구간 정밀 분석 (5,777건)
-   · 0~14일 초기공실(철거·원상복구기) · 14~30일 한달공실(입점계약기) · 1~2달(재임대기)
-📍 브이월드 자동 지오코딩으로 전국 정밀좌표 99.6% 매핑
-🚗 오늘 방문할 업체만 담으면 TSP 최단 방문동선 자동 정렬 + 카톡 동선 복사
-🏢 금융위·DART 공식 매출·영익 2.9만 법인 + 275만 상권 + 입찰 + 청약까지 5대 도메인 완벽 통합!
+      <div class="btns">
+        <a class="btn btn-b" href="../short4_seedmap_v48.mp4" download="04_씨드맵PRO_신규인허가_폐업공실_선점지도_쇼츠.mp4">⬇️ MP4 저장</a>
+        <a class="btn" href="../thumb4_seedmap.png" download="썸네일_04_씨드맵_선점지도.png">🖼️ 썸네일 저장</a>
+        <button class="btn" data-url="https://heebonpark.github.io/sh-v6m9p2/seed/">🔗 이 페이지 링크 복사</button>
+      </div>
 
-월 유지비 0원, 평생 소장하는 우리 회사 전용 영업지도 👇
-프로필 링크에서 지금 바로 실제 지도를 편하게 둘러보세요!
+      <div>
+        <div class="sec-lbl" style="color:#93c5fd"><span>🎯 실제 실행 제목 (A/B/C 택 1 · 원클릭 복사)</span></div>
+        <div class="title-list">
+          
+              <div class="title-row">
+                <div class="title-row-head">
+                  <span><b>A안 · 클릭/호기심형</b> · 45자</span>
+                  <button class="mini-cp" data-cp="t4_0">제목 복사</button>
+                </div>
+                <div class="title-row-txt" id="t4_0">간판 달리기 30일 전에 신규 매장·빈 점포 선점하는 법 🔥 #B2B영업 #창업</div>
+              </div>
+              <div class="title-row">
+                <div class="title-row-head">
+                  <span><b>B안 · 유튜브 검색형</b> · 50자</span>
+                  <button class="mini-cp" data-cp="t4_1">제목 복사</button>
+                </div>
+                <div class="title-row-txt" id="t4_1">전국 신규 인허가·폐업 공실 지도, 영업 동선까지 1초 자동 정리 ✨ #상권분석 #현장영업</div>
+              </div>
+              <div class="title-row">
+                <div class="title-row-head">
+                  <span><b>C안 · 틱톡/릴스 훅형</b> · 42자</span>
+                  <button class="mini-cp" data-cp="t4_2">제목 복사</button>
+                </div>
+                <div class="title-row-txt" id="t4_2">파랑 '신' 신규매장 · 빨강 '폐' 공실! 영업왕들이 쓰는 지도 공개 👀</div>
+              </div>
+        </div>
+      </div>
 
-#B2B영업 #신규개업 #폐업공실 #상권분석 #현장영업 #인테리어영업 #부동산중개 #CCTV영업 #POS영업 #영업자동화 #씨드맵 #넥서스원PRO</div>
-    </div>
-    <div>
-      <div class="sec-lbl"><span>💬 고정댓글 (부드러운 전환용)</span><button class="mini-cp" data-cp="p">고정댓글 복사</button></div>
-      <div class="copy-box" id="p">✨ [월 유지비 0원 · 매일 07시 자동갱신] 넥서스원 PRO v48 (5대 도메인 완전판)
-🔵 신규인허가 '신' + 🔴 폐업공실 '폐' (0~14일·한달·1~2달) + 🚗 TSP 최단 방문동선
-🏢 12만 기업(금융위·DART 공식 매출·영익 2.9만사) + 🏪 275만 상권 + 🎯 K-Bid급 입찰 + 🏠 청약착공
-👉 부담 없이 프로필 링크에서 실제 구동 화면부터 먼저 구경해 보세요!</div>
-    </div>
-  </section>
+      <div>
+        <div class="tabs">
+          <button type="button" class="tab-btn on" data-tab-grp="g4" data-tab-key="yt">📺 유튜브 설명</button>
+          <button type="button" class="tab-btn" data-tab-grp="g4" data-tab-key="tt">🎵 틱톡·릴스 캡션</button>
+          <button type="button" class="tab-btn" data-tab-grp="g4" data-tab-key="kw">🏷️ 검색 키워드</button>
+          <button type="button" class="tab-btn" data-tab-grp="g4" data-tab-key="pin">💬 고정댓글</button>
+        </div>
+
+        <div class="tab-pane on" data-pane-grp="g4" data-pane-key="yt">
+          <div class="sec-lbl" style="color:#93c5fd"><span>📺 유튜브 쇼츠 설명 (SEO 최적화 · 해시태그 5개)</span><button class="mini-cp" data-cp="yt4">설명 복사</button></div>
+          <div class="copy-box" id="yt4">가게 문 열고 간판 달린 뒤에 찾아가면 이미 늦습니다 😅
+전국 17개 시도 · 40대 핵심 업종의 신규 인허가와 폐업 공실을 매일 아침 7시 자동 갱신해 지도 위에 띄워드립니다.
+
+🔵 파랑 [신] 마커 — 방금 인허가 난 신규 개업·양수양도 매장 8,289건 (7일내 초동 3,473건)
+🔴 빨강 [폐] 마커 — 빈 점포·공실 5,777건 3구간 정밀 분석
+   · 0~14일 초기공실(철거·원상복구) · 14~30일 한달공실(입점계약) · 1~2달(재임대 전환)
+📍 브이월드 정밀좌표 99.6% 매핑 — 번지 오차 없이 바로 길찾기
+🚗 오늘 갈 업체만 담으면 최단 방문동선 자동 정렬 + 카톡 동선 복사
+🏢 금융위·DART 공식 매출·영업이익 2.9만 법인 + 275만 상권 + 입찰·청약까지 통합!
+
+월 구독료 없이 평생 소장하는 우리 회사 전용 영업지도 👇
+프로필 링크 &amp; 고정댓글에서 실제 화면을 편하게 둘러보세요!
+
+#B2B영업 #상권분석 #신규개업 #폐업공실 #영업자동화</div>
+        </div>
+
+        <div class="tab-pane" data-pane-grp="g4" data-pane-key="tt">
+          <div class="sec-lbl" style="color:#93c5fd"><span>🎵 틱톡 · 인스타 릴스 전용 캡션 (짧은 훅 + 핵심 태그)</span><button class="mini-cp" data-cp="tt4">캡션 복사</button></div>
+          <div class="copy-box" id="tt4">간판 달린 뒤에 찾아가면 이미 늦죠 😅
+파랑 '신'은 신규 인허가, 빨강 '폐'는 폐업 공실!
+0~14일·한달·1~2달 구간 분석에 최단 방문동선까지 지도 하나로 끝 🚀
+👉 프로필 링크에서 실제 지도 구경하기!
+
+#B2B영업 #현장영업 #상권분석 #신규개업 #폐업공실 #부동산중개 #인테리어영업</div>
+        </div>
+
+        <div class="tab-pane" data-pane-grp="g4" data-pane-key="kw">
+          <div class="sec-lbl" style="color:#93c5fd"><span>🏷️ 유튜브 스튜디오 태그 / 검색 키워드 (쉼표 구분)</span><button class="mini-cp" data-cp="kw4">키워드 복사</button></div>
+          <div class="copy-box" id="kw4">B2B영업,현장영업,신규개업,신규인허가,폐업공실,빈점포찾기,상권분석,상권지도,영업자동화,영업동선,부동산중개,인테리어영업,CCTV영업,POS영업,통신영업,렌탈영업,법인영업,소상공인창업,씨드맵,넥서스원PRO</div>
+        </div>
+
+        <div class="tab-pane" data-pane-grp="g4" data-pane-key="pin">
+          <div class="sec-lbl" style="color:#93c5fd"><span>💬 고정댓글 (부드러운 문의·전환 유도)</span><button class="mini-cp" data-cp="pin4">고정댓글 복사</button></div>
+          <div class="copy-box" id="pin4">✨ [매일 아침 7시 자동 갱신 · 월 유지비 0원 평생 소장] 넥서스원 PRO
+🔵 파랑 '신' 신규인허가 + 🔴 빨강 '폐' 폐업공실 3구간(0~14일·한달·1~2달) + 최단 방문동선 자동 정렬
+🏢 12만 기업(공식 매출·영익 2.9만사) · 275만 상권 · 나라장터 입찰 · 청약착공까지 하나로!
+👉 부담 없이 프로필 링크에서 실제 작동 화면부터 먼저 구경해 보세요 😊</div>
+        </div>
+      </div>
+    </section>
 </main>
 <div class="toast" id="toast"></div>
 <script>
@@ -100,9 +174,19 @@ document.querySelectorAll('[data-cp]').forEach(b => {
     toast('📋 클립보드에 복사되었습니다!');
   });
 });
-document.getElementById('btnCopyUrl').addEventListener('click', () => {
-  navigator.clipboard?.writeText(location.href.split('?')[0]);
-  toast('🔗 단독 링크가 복사되었습니다!');
+document.querySelectorAll('[data-url]').forEach(b => {
+  b.addEventListener('click', () => {
+    navigator.clipboard?.writeText(b.dataset.url);
+    toast('🔗 단독 링크가 복사되었습니다!');
+  });
+});
+document.querySelectorAll('[data-tab-grp]').forEach(b => {
+  b.addEventListener('click', () => {
+    const grp = b.dataset.tabGrp;
+    const key = b.dataset.tabKey;
+    document.querySelectorAll('[data-tab-grp="' + grp + '"]').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('[data-pane-grp="' + grp + '"]').forEach(p => p.classList.toggle('on', p.dataset.paneKey === key));
+  });
 });
 </script>
 </body>
